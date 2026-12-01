@@ -1,8 +1,8 @@
 .vscode/
-out/*.class
-src/client
-src/datatypes
-src/models
-src/network
-src/server
+out/
+src/client/
+src/datatypes/
+src/models/
+src/network/
+src/server/
 Main.java
