@@ -1,8 +1,2 @@
-.vscode
-out
-src/client
-src/datatypes
-src/models
-src/network
-src/server
-Main.java
+# Auto detect text files and perform LF normalization
+* text=auto

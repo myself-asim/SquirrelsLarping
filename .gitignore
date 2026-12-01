@@ -1,0 +1,8 @@
+.vscode
+out
+src/client
+src/datatypes
+src/models
+src/network
+src/server
+Main.java
