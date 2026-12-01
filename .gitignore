@@ -1,5 +1,5 @@
-.vscode
-out
+.vscode/
+out/*.class
 src/client
 src/datatypes
 src/models
