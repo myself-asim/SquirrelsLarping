@@ -115,11 +115,10 @@ public class LoginFrame extends JFrame {
             }
         });
 
-        register.addActionListener(e ->
-            JOptionPane.showMessageDialog(
-                this, "Registration coming soon!"
-            )
-        );
+        register.addActionListener(e -> {
+            new RegisterFrame();
+            dispose();
+        });
 
         setVisible(true);
     }
