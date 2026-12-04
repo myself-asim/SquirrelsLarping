@@ -1,177 +1,174 @@
 package gui;
-
+import gui.components.*;
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 public class RegisterFrame extends JFrame {
 
-    Color bg = new Color(49, 51, 56);
-    Color card = new Color(43, 45, 49);
-    Color input = new Color(30, 31, 34);
-    Color blue = new Color(88, 101, 242);
-    Color white = new Color(245, 246, 247);
-    Color muted = new Color(181, 186, 193);
+    private final Color cardColor = new Color(43, 45, 49);
+    private final int fieldWidth = 320;
+    private final int fieldHeight = 44;
 
     public RegisterFrame() {
 
-        setTitle("Squirrel's Larping - Register");
-        setSize(900, 700);
-        setMinimumSize(new Dimension(650, 600));
+        setTitle("Larping Squirrels");
+        setSize(900, 750);
+        setResizable(false);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        JPanel main = new JPanel(new GridBagLayout());
-        main.setBackground(bg);
+        // Main Background
+        JPanel backgroundPanel = new JPanel(null);
+        backgroundPanel.setBackground(MyThemes.LOGIN_PAGE_BACKGROUND);
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(card);
-        panel.setBorder(new EmptyBorder(35, 45, 35, 45));
-        panel.setPreferredSize(new Dimension(410, 570));
+        // Registration Card
+        JPanel registerPanel = new JPanel(null);
+        registerPanel.setBackground(MyThemes.LOGIN_CARD_BACKGROUND);
+        registerPanel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(new Color(65, 68, 75), 2),
+            BorderFactory.createEmptyBorder(25, 35, 25, 35)
+        ));
 
-        JLabel logo = new JLabel("SquirrelChat");
-        logo.setFont(new Font("Arial", Font.BOLD, 27));
-        logo.setForeground(white);
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // Center Card Manually
+        registerPanel.setBounds(240, 30, 420, 650);
 
-        JLabel subtitle = new JLabel("Create your account");
-        subtitle.setFont(new Font("Arial", Font.PLAIN, 14));
-        subtitle.setForeground(muted);
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // Header
+        JLabel heading = new JLabel("Larping Squirrels", SwingConstants.CENTER);
+        heading.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        heading.setForeground(Color.WHITE);
+        heading.setBounds(50, 30, 320, 30);
 
-        JTextField username = field();
-        JTextField email = field();
-
-        JPasswordField password = passwordField();
-        JPasswordField confirmPassword = passwordField();
-
-        panel.add(logo);
-        panel.add(Box.createVerticalStrut(8));
-        panel.add(subtitle);
-        panel.add(Box.createVerticalStrut(25));
-
-        panel.add(group("USERNAME", username));
-        panel.add(Box.createVerticalStrut(15));
-
-        panel.add(group("EMAIL", email));
-        panel.add(Box.createVerticalStrut(15));
-
-        panel.add(group("PASSWORD", password));
-        panel.add(Box.createVerticalStrut(15));
-
-        panel.add(group("CONFIRM PASSWORD", confirmPassword));
-        panel.add(Box.createVerticalStrut(25));
-
-        JButton register = new JButton("Create Account");
-        register.setBackground(blue);
-        register.setForeground(white);
-        register.setFont(new Font("Arial", Font.BOLD, 14));
-        register.setFocusPainted(false);
-        register.setBorderPainted(false);
-        register.setMaximumSize(new Dimension(320, 44));
-        register.setPreferredSize(new Dimension(320, 44));
-        register.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        panel.add(register);
-        panel.add(Box.createVerticalStrut(20));
-
-        JLabel text = new JLabel("Already have an account?");
-        text.setForeground(muted);
-
-        JButton login = new JButton("Log In");
-        login.setForeground(new Color(0, 180, 255));
-        login.setContentAreaFilled(false);
-        login.setBorderPainted(false);
-        login.setFocusPainted(false);
-
-        JPanel loginPanel = new JPanel(
-            new FlowLayout(FlowLayout.CENTER, 3, 0)
+        JLabel subtitle = new JLabel(
+            "Create your account to get started!",
+            SwingConstants.CENTER
         );
-        loginPanel.setBackground(card);
-        loginPanel.add(text);
-        loginPanel.add(login);
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        subtitle.setForeground(Color.WHITE);
+        subtitle.setBounds(50, 65, 320, 25);
 
-        panel.add(loginPanel);
+        registerPanel.add(heading);
+        registerPanel.add(subtitle);
 
-        main.add(panel);
-        add(main);
+        // Username
+        JLabel username = createLabel("USERNAME*");
+        username.setBounds(50, 115, 320, 20);
 
-        register.addActionListener(e -> {
+        JTextField userField = createTextField();
+        userField.setBounds(50, 140, fieldWidth, fieldHeight);
 
-            String user = username.getText();
-            String mail = email.getText();
-            String pass = new String(password.getPassword());
-            String confirm = new String(confirmPassword.getPassword());
+        // Email
+        JLabel email = createLabel("EMAIL*");
+        email.setBounds(50, 200, 320, 20);
 
-            if (user.isBlank() || mail.isBlank()
-                    || pass.isEmpty() || confirm.isEmpty()) {
+        JTextField emailField = createTextField();
+        emailField.setBounds(50, 225, fieldWidth, fieldHeight);
 
-                JOptionPane.showMessageDialog(
-                    this, "Please fill all fields."
-                );
+        // Password
+        JLabel password = createLabel("PASSWORD*");
+        password.setBounds(50, 285, 320, 20);
 
-            } else if (!pass.equals(confirm)) {
+        JPasswordField passwordField = createPasswordField();
+        passwordField.setBounds(50, 310, fieldWidth, fieldHeight);
 
-                JOptionPane.showMessageDialog(
-                    this, "Passwords do not match."
-                );
+        // Confirm Password
+        JLabel confirmPassword = createLabel("CONFIRM PASSWORD*");
+        confirmPassword.setBounds(50, 370, 320, 20);
 
-            } else {
+        JPasswordField confirmPasswordField = createPasswordField();
+        confirmPasswordField.setBounds(50, 395, fieldWidth, fieldHeight);
 
-                JOptionPane.showMessageDialog(
-                    this, "Registration clicked!"
-                );
-            }
-        });
+        // Register Button
+        JButton registerButton = new JButton("Create Account");
+        registerButton.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        registerButton.setBackground(MyThemes.PRIMARY_BUTTON);
+        registerButton.setForeground(Color.WHITE);
+        registerButton.setFocusPainted(false);
+        registerButton.setBounds(50, 465, fieldWidth, 44);
 
-        login.addActionListener(e -> {
+        // Login Navigation
+        JLabel haveAccount = new JLabel("Already have an account?");
+        haveAccount.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        haveAccount.setForeground(Color.LIGHT_GRAY);
+        haveAccount.setBounds(55, 530, 175, 25);
+
+        JButton loginButton = new JButton("Login");
+        loginButton.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        loginButton.setForeground(MyThemes.PRIMARY_BUTTON);
+        loginButton.setBorderPainted(false);
+        loginButton.setContentAreaFilled(false);
+        loginButton.setFocusPainted(false);
+        loginButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        loginButton.setBounds(225, 530, 70, 25);
+
+        // Add Components to Card
+        registerPanel.add(username);
+        registerPanel.add(userField);
+
+        registerPanel.add(email);
+        registerPanel.add(emailField);
+
+        registerPanel.add(password);
+        registerPanel.add(passwordField);
+
+        registerPanel.add(confirmPassword);
+        registerPanel.add(confirmPasswordField);
+
+        registerPanel.add(registerButton);
+        registerPanel.add(haveAccount);
+        registerPanel.add(loginButton);
+
+        // Add Card to Background
+        backgroundPanel.add(registerPanel);
+
+        setContentPane(backgroundPanel);
+
+        // Navigation
+        loginButton.addActionListener(e -> {
             new LoginFrame();
             dispose();
+        });
+
+        registerButton.addActionListener(e -> {
+            // Registration logic goes here
         });
 
         setVisible(true);
     }
 
-    JPanel group(String title, JComponent field) {
+    // Label Factory
+    private JLabel createLabel(String text) {
 
-        JPanel group = new JPanel(new BorderLayout(0, 8));
-        group.setBackground(card);
-        group.setMaximumSize(new Dimension(320, 70));
-        group.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JLabel label = new JLabel(text);
+        label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        label.setForeground(MyThemes.MAIN_TEXT);
 
-        JLabel label = new JLabel(title);
-        label.setForeground(muted);
-        label.setFont(new Font("Arial", Font.BOLD, 11));
-
-        group.add(label, BorderLayout.NORTH);
-        group.add(field, BorderLayout.CENTER);
-
-        return group;
+        return label;
     }
 
-    JTextField field() {
+    // TextField Factory
+    private JTextField createTextField() {
 
-        JTextField f = new JTextField();
-        f.setFont(new Font("Arial", Font.PLAIN, 14));
-        f.setBackground(input);
-        f.setForeground(white);
-        f.setCaretColor(white);
-        f.setBorder(new EmptyBorder(12, 12, 12, 12));
+        JTextField field = new JTextField();
 
-        return f;
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        field.setForeground(MyThemes.MAIN_TEXT);
+        field.setBackground(MyThemes.INPUT_FIELD_BACKGROUND);
+        field.setCaretColor(Color.WHITE);
+
+        return field;
     }
 
-    JPasswordField passwordField() {
+    // PasswordField Factory
+    private JPasswordField createPasswordField() {
 
-        JPasswordField f = new JPasswordField();
-        f.setFont(new Font("Arial", Font.PLAIN, 14));
-        f.setBackground(input);
-        f.setForeground(white);
-        f.setCaretColor(white);
-        f.setBorder(new EmptyBorder(12, 12, 12, 12));
+        JPasswordField field = new JPasswordField();
 
-        return f;
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        field.setForeground(MyThemes.MAIN_TEXT);
+        field.setBackground(MyThemes.INPUT_FIELD_BACKGROUND);
+        field.setCaretColor(Color.WHITE);
+
+        return field;
     }
 
     public static void main(String[] args) {
