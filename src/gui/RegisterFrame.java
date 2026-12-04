@@ -5,10 +5,6 @@ import java.awt.*;
 
 public class RegisterFrame extends JFrame {
 
-    private final Color cardColor = new Color(43, 45, 49);
-    private final int fieldWidth = 320;
-    private final int fieldHeight = 44;
-
     public RegisterFrame() {
 
         setTitle("Larping Squirrels");
@@ -54,28 +50,28 @@ public class RegisterFrame extends JFrame {
         username.setBounds(50, 115, 320, 20);
 
         JTextField userField = createTextField();
-        userField.setBounds(50, 140, fieldWidth, fieldHeight);
+        userField.setBounds(50, 140, 320, 44);
 
         // Email
         JLabel email = createLabel("EMAIL*");
         email.setBounds(50, 200, 320, 20);
 
         JTextField emailField = createTextField();
-        emailField.setBounds(50, 225, fieldWidth, fieldHeight);
+        emailField.setBounds(50, 225, 320, 44);
 
         // Password
         JLabel password = createLabel("PASSWORD*");
         password.setBounds(50, 285, 320, 20);
 
         JPasswordField passwordField = createPasswordField();
-        passwordField.setBounds(50, 310, fieldWidth, fieldHeight);
+        passwordField.setBounds(50, 310, 320, 44);
 
         // Confirm Password
         JLabel confirmPassword = createLabel("CONFIRM PASSWORD*");
         confirmPassword.setBounds(50, 370, 320, 20);
 
         JPasswordField confirmPasswordField = createPasswordField();
-        confirmPasswordField.setBounds(50, 395, fieldWidth, fieldHeight);
+        confirmPasswordField.setBounds(50, 395, 320, 44);
 
         // Register Button
         JButton registerButton = new JButton("Create Account");
@@ -83,7 +79,7 @@ public class RegisterFrame extends JFrame {
         registerButton.setBackground(MyThemes.PRIMARY_BUTTON);
         registerButton.setForeground(Color.WHITE);
         registerButton.setFocusPainted(false);
-        registerButton.setBounds(50, 465, fieldWidth, 44);
+        registerButton.setBounds(50, 465, 320, 44);
 
         // Login Navigation
         JLabel haveAccount = new JLabel("Already have an account?");
