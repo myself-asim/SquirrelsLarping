@@ -1,10 +1,13 @@
 package gui;
 import gui.components.*;
 import javax.swing.*;
+
+import database.DBConnection;
+
 import java.awt.*;
 
 public class RegisterFrame extends JFrame {
-
+    
     public RegisterFrame() {
 
         setTitle("Larping Squirrels");
@@ -125,7 +128,24 @@ public class RegisterFrame extends JFrame {
         });
 
         registerButton.addActionListener(e -> {
-            // Registration logic goes here
+            if (passwordField == confirmPasswordField) {
+                registerButton.setText("Password & Confirm Password Should be Equal");
+                return;
+            }
+
+            DBConnection db = new DBConnection();
+
+            String entered_username = userField.getText();
+            String entered_email = emailField.getText();
+            String entered_password = new String(passwordField.getPassword());
+
+            boolean success = db.registerUser(entered_username, entered_email, entered_password);
+
+            if (success) {
+                JOptionPane.showMessageDialog(this, "Registration Successful!");
+            } else {
+                JOptionPane.showMessageDialog(this, "Registration Failed!");
+            }
         });
 
         setVisible(true);

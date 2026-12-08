@@ -1,6 +1,6 @@
 package gui;
-
 import gui.components.*;
+import database.DBConnection;
 import javax.swing.*;
 import java.awt.*;
 
@@ -130,6 +130,31 @@ public class LoginFrame extends JFrame{
         loginPanel.add(userGroup, gbc);
 
         loginButton.addActionListener(e -> {
+            DBConnection db = new DBConnection();
+            String entered_username = userField.getText().trim();
+            String entered_password = new String(passwordField.getPassword());
+
+            if (entered_username.isEmpty() || entered_password.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter username and password!"
+                );
+                return;
+            }
+            boolean success = db.loginUser(entered_username, entered_password);
+            if (success) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Login Successful!"
+                );
+                new ChatFrame(userField.getText()).setVisible(true);
+                dispose();
+            } else {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Invalid Username or Password!"
+                );
+            }
         });
 
         registerButton.addActionListener(e -> {
