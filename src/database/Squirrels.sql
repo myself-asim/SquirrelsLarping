@@ -51,7 +51,7 @@ CREATE TABLE MESSAGES (
 );
 
 INSERT INTO USERS (USER_NAME, EMAIL, PASSWORD_HASH)
-    VALUES('asim', 'iasimwork.aqk@gmail.com', '12345');
+    VALUES('abbas', 'abbasKhan@gmail.com', '12345');
 
 SELECT * FROM USERS;
 
@@ -63,5 +63,5 @@ GO
 
 SELECT USER_ID, USER_NAME, EMAIL
 FROM USERS
-WHERE USER_NAME = 'asim';
+WHERE USER_NAME = 'abbas';
 GO
