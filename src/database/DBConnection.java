@@ -1,12 +1,10 @@
-
 package database;
-
 import java.sql.*;
 
 public class DBConnection {
 
     private static final String URL =
-        "jdbc:sqlserver://192.168.1.115:1433;" +
+        "jdbc:sqlserver://192.168.18.171:1433;" +
         "databaseName=LarpingSqurriels;" +
         "encrypt=true;" +
         "trustServerCertificate=true;";

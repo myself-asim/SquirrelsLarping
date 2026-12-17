@@ -1,10 +1,10 @@
 package gui;
 
 import gui.components.MyThemes;
-
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import client.UserSession;
 
 public class ChatFrame extends JFrame {
 
@@ -136,7 +136,7 @@ public class ChatFrame extends JFrame {
         header.setBackground(MyThemes.CHAT_BACKGROUND);
         header.setBorder(new EmptyBorder(18, 25, 18, 25));
 
-        roomTitle = new JLabel("# general");
+        roomTitle = new JLabel("# General");
         roomTitle.setForeground(MyThemes.MAIN_TEXT);
         roomTitle.setFont(new Font("Segoe UI", Font.BOLD, 19));
 
@@ -197,7 +197,7 @@ public class ChatFrame extends JFrame {
             return;
         }
 
-        JLabel messageLabel = new JLabel("Asim: " + message);
+        JLabel messageLabel = new JLabel(UserSession.getUsername() + ": "+ message);
         messageLabel.setForeground(MyThemes.MAIN_TEXT);
         messageLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         messageLabel.setBorder(new EmptyBorder(8, 0, 8, 0));

@@ -3,6 +3,7 @@ import gui.components.*;
 import database.DBConnection;
 import javax.swing.*;
 import java.awt.*;
+import client.UserSession;
 
 public class LoginFrame extends JFrame{
     public LoginFrame () {
@@ -147,6 +148,8 @@ public class LoginFrame extends JFrame{
                     this,
                     "Login Successful!"
                 );
+
+                UserSession.setUser(entered_username);
                 new ChatFrame(userField.getText()).setVisible(true);
                 dispose();
             } else {
