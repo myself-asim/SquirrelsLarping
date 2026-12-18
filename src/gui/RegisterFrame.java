@@ -128,23 +128,31 @@ public class RegisterFrame extends JFrame {
         });
 
         registerButton.addActionListener(e -> {
-            if (passwordField == confirmPasswordField) {
-                registerButton.setText("Password & Confirm Password Should be Equal");
+            String entered_username = userField.getText().trim();
+            String entered_email = emailField.getText().trim();
+            String entered_password = new String(passwordField.getPassword());
+            String entered_confirm = new String(confirmPasswordField.getPassword());
+
+            if (entered_username.isEmpty() || entered_email.isEmpty()
+                    || entered_password.isEmpty() || entered_confirm.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+                return;
+            }
+
+            if (!entered_password.equals(entered_confirm)) {
+                JOptionPane.showMessageDialog(this, "Password and Confirm Password should be the same.");
                 return;
             }
 
             DBConnection db = new DBConnection();
-
-            String entered_username = userField.getText();
-            String entered_email = emailField.getText();
-            String entered_password = new String(passwordField.getPassword());
-
             boolean success = db.registerUser(entered_username, entered_email, entered_password);
 
             if (success) {
                 JOptionPane.showMessageDialog(this, "Registration Successful!");
+                new LoginFrame();
+                dispose();
             } else {
-                JOptionPane.showMessageDialog(this, "Registration Failed!");
+                JOptionPane.showMessageDialog(this, "Registration Failed! (Username or email may already exist)");
             }
         });
 

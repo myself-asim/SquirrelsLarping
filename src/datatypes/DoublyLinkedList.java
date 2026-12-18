@@ -1,78 +1,61 @@
 package datatypes;
 
-public class DoublyLinkedList {
+// Manual doubly linked list
+public class DoublyLinkedList<T> {
 
-    Node head;
-    Node tail;
-
-    class Node {
-        int data;
+    private class Node {
+        T data;
         Node next;
         Node prev;
-        Node(int data) {
+
+        Node(T data) {
             this.data = data;
+            this.next = null;
+            this.prev = null;
         }
     }
 
-    void insert(int value) {
+    private Node head;
+    private Node tail;
+    private int size;
+
+    public void add(T value) {
         Node newNode = new Node(value);
+
         if (head == null) {
-            head = tail = newNode;
-            return;
-        }
-        tail.next = newNode;
-        newNode.prev = tail;
-        tail = newNode;
-    }
-
-    void insertFirst(int value) {
-        Node newNode = new Node(value);
-        if (head == null) {
-            head = tail = newNode;
-            return;
-        }
-
-        newNode.next = head;
-        head.prev = newNode;
-        head = newNode;
-    }
-
-    void delete(int value) {
-        Node temp = head;
-        while (temp != null && temp.data != value) {
-            temp = temp.next;
-        }
-
-        if (temp == null) return;
-
-        if (temp == head) {
-            head = temp.next;
+            head = newNode;
+            tail = newNode;
         } else {
-            temp.prev.next = temp.next;
+            tail.next = newNode;
+            newNode.prev = tail;
+            tail = newNode;
         }
 
-        if (temp == tail) {
-            tail = temp.prev;
-        } else {
-            temp.next.prev = temp.prev;
-        }
+        size++;
     }
 
-    void displayForward() {
+    public T get(int index) {
         Node temp = head;
+        int i = 0;
+
         while (temp != null) {
-            System.out.print(temp.data + " <-> ");
+            if (i == index) {
+                return temp.data;
+            }
             temp = temp.next;
+            i++;
         }
-        System.out.println("null");
+
+        return null;
     }
 
-    void displayBackward() {
-        Node temp = tail;
-        while (temp != null) {
-            System.out.print(temp.data + " <-> ");
-            temp = temp.prev;
-        }
-        System.out.println("null");
+    public int size() {
+        return size;
+    }
+
+    public void clear() {
+        head = null;
+        tail = null;
+        size = 0;
     }
 }

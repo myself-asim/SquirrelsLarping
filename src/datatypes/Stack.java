@@ -1,39 +1,37 @@
 package datatypes;
 
-class Node {
-    int data;
-    Node next;
+// Manual stack
+public class Stack<T> {
 
-    Node(int data) {
-        this.data = data;
+    private class Node {
+        T data;
+        Node next;
+
+        Node(T data) {
+            this.data = data;
+            this.next = null;
+        }
     }
-}
 
-class Stack {
-    Node top;
+    private Node top;
 
-    void push(int value) {
+    public void push(T value) {
         Node newNode = new Node(value);
         newNode.next = top;
         top = newNode;
     }
 
-    void pop() {
+    public T pop() {
         if (top == null) {
-            System.out.println("Stack Empty");
-            return;
+            return null;
         }
 
-        System.out.println("Popped: " + top.data);
+        T value = top.data;
         top = top.next;
+        return value;
     }
 
-    void display() {
-        Node temp = top;
-
-        while (temp != null) {
-            System.out.println(temp.data);
-            temp = temp.next;
-        }
+    public boolean isEmpty() {
+        return top == null;
     }
 }

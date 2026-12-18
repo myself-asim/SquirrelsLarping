@@ -142,15 +142,13 @@ public class LoginFrame extends JFrame{
                 );
                 return;
             }
-            boolean success = db.loginUser(entered_username, entered_password);
-            if (success) {
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Login Successful!"
-                );
 
-                UserSession.setUser(entered_username);
-                new ChatFrame(userField.getText()).setVisible(true);
+            int userId = db.getUserId(entered_username, entered_password);
+            if (userId != -1) {
+                JOptionPane.showMessageDialog(this, "Login Successful!");
+
+                UserSession.setUser(userId, entered_username);
+                new ChatFrame(entered_username).setVisible(true);
                 dispose();
             } else {
                 JOptionPane.showMessageDialog(

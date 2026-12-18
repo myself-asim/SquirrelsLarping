@@ -1,65 +1,49 @@
 package datatypes;
 
-public class Queue {
+// Manual queue
+public class Queue<T> {
 
-    Node front;
-    Node rear;
-
-    class Node {
-        String data;
+    private class Node {
+        T data;
         Node next;
 
-        Node(String data) {
+        Node(T data) {
             this.data = data;
-            next = null;
+            this.next = null;
         }
     }
 
-    void enqueue(String value) {
+    private Node front;
+    private Node rear;
 
+    public synchronized void enqueue(T value) {
         Node newNode = new Node(value);
 
-        if (front == null) {
-            front = rear = newNode;
+        if (rear == null) {
+            front = newNode;
+            rear = newNode;
         } else {
             rear.next = newNode;
             rear = newNode;
         }
     }
 
-    void dequeue() {
-
+    public synchronized T dequeue() {
         if (front == null) {
-            System.out.println("Queue is Empty");
-            return;
+            return null;
         }
 
-        System.out.println("Removed: " + front.data);
-
+        T value = front.data;
         front = front.next;
 
         if (front == null) {
             rear = null;
         }
+
+        return value;
     }
 
-    void peek() {
-
-        if (front == null) {
-            System.out.println("Queue is Empty");
-        } else {
-            System.out.println("Front: " + front.data);
-        }
-    }
-
-    void display() {
-
-        Node temp = front;
-
-        while (temp != null) {
-            System.out.print(temp.data + " -> ");
-            temp = temp.next;
-        }
-        System.out.println("null");
+    public boolean isEmpty() {
+        return front == null;
     }
 }

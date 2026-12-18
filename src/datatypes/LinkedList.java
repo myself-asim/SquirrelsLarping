@@ -1,74 +1,95 @@
 package datatypes;
 
-class Node {
-    int data;
-    Node next;
+// Manual singly linked list
+public class LinkedList<T> {
 
-    Node(int data) {
-        this.data = data;
-        next = null;
+    private class Node {
+        T data;
+        Node next;
+
+        Node(T data) {
+            this.data = data;
+            this.next = null;
+        }
     }
-}
 
-public class LinkedList {
-    Node head;
-    
-    void insert(int value) {
+    private Node head;
+    private int size;
+
+    public void add(T value) {
         Node newNode = new Node(value);
 
         if (head == null) {
             head = newNode;
-            return;
+        } else {
+            Node temp = head;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = newNode;
+        }
+
+        size++;
+    }
+
+    public boolean remove(T value) {
+        if (head == null) {
+            return false;
+        }
+
+        if (head.data == value) {
+            head = head.next;
+            size--;
+            return true;
         }
 
         Node temp = head;
         while (temp.next != null) {
+            if (temp.next.data == value) {
+                temp.next = temp.next.next;
+                size--;
+                return true;
+            }
             temp = temp.next;
         }
-        temp.next = newNode;
+
+        return false;
     }
 
-    void insertFirst(int value) {
-        Node newNode = new Node(value);
-        newNode.next = head;
-        head = newNode;
-    }
-
-    void delete(int value) {
-        if (head == null) return;
-        if (head.data == value) {
-            head = head.next;
-            return;
-        }
-
+    public boolean contains(T value) {
         Node temp = head;
-        while (temp.next != null &&
-               temp.next.data != value) {
-            temp = temp.next;
-        }
-        if (temp.next != null) {
-            temp.next = temp.next.next;
-        }
-    }
 
-    boolean search(int value) {
-        Node temp = head;
         while (temp != null) {
             if (temp.data == value) {
                 return true;
             }
             temp = temp.next;
         }
+
         return false;
     }
 
-    void display() {
+    public T get(int index) {
         Node temp = head;
+        int i = 0;
+
         while (temp != null) {
-            System.out.print(temp.data + " -> ");
+            if (i == index) {
+                return temp.data;
+            }
             temp = temp.next;
+            i++;
         }
-        System.out.println("null");
+
+        return null;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public void clear() {
+        head = null;
+        size = 0;
     }
 }
-
