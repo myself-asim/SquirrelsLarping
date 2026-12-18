@@ -12,7 +12,7 @@ import models.ChatMessage;
 public class DBConnection {
 
     private static final String URL =
-        "jdbc:sqlserver://192.168.18.171:1433;" +
+        "jdbc:sqlserver://172.20.54.90:1433;" +
         "databaseName=LarpingSqurriels;" +
         "encrypt=true;" +
         "trustServerCertificate=true;";

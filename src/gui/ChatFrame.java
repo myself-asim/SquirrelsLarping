@@ -218,7 +218,7 @@ public class ChatFrame extends JFrame {
     private void connectToServer() {
         try {
             connection = new ServerConnection();
-            connection.connect("127.0.0.1", 5000, new ServerConnection.Listener() {
+            connection.connect("172.20.54.90", 5000, new ServerConnection.Listener() {
                 @Override
                 public void onMessage(String line) {
                     SwingUtilities.invokeLater(() -> handleServerMessage(line));

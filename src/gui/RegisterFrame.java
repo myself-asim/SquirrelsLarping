@@ -159,7 +159,6 @@ public class RegisterFrame extends JFrame {
         setVisible(true);
     }
 
-    // Label Factory
     private JLabel createLabel(String text) {
 
         JLabel label = new JLabel(text);
@@ -169,7 +168,6 @@ public class RegisterFrame extends JFrame {
         return label;
     }
 
-    // TextField Factory
     private JTextField createTextField() {
 
         JTextField field = new JTextField();
@@ -182,7 +180,7 @@ public class RegisterFrame extends JFrame {
         return field;
     }
 
-    // PasswordField Factory
+
     private JPasswordField createPasswordField() {
 
         JPasswordField field = new JPasswordField();

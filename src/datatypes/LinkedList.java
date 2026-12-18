@@ -1,6 +1,5 @@
 package datatypes;
 
-// Manual singly linked list
 public class LinkedList<T> {
 
     private class Node {

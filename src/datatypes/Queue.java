@@ -1,6 +1,5 @@
 package datatypes;
 
-// Manual queue
 public class Queue<T> {
 
     private class Node {

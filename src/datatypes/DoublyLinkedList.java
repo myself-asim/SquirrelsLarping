@@ -1,6 +1,5 @@
 package datatypes;
 
-// Manual doubly linked list
 public class DoublyLinkedList<T> {
 
     private class Node {

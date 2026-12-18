@@ -1,6 +1,5 @@
 package datatypes;
 
-// Manual stack
 public class Stack<T> {
 
     private class Node {
